@@ -1,5 +1,5 @@
 // 인터넷이 되면 늘 새 버전을 받고, 안 되면 저장해 둔 앱을 연다
-const PREFIX = 'fortune-gacha-', CACHE = PREFIX + '4b6df6327b';
+const PREFIX = 'fortune-gacha-', CACHE = PREFIX + '30cffb64ff';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 // 같은 주소를 쓰는 다른 앱의 저장분은 건드리지 않는다

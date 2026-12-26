@@ -151,6 +151,7 @@ const peek=c=>reveal(c,{animate:false,title:c.no===st.last?.no&&drawnToday()?'ì˜
 const fill=(k,s)=>$$(`[data-${k}]`).forEach(x=>x.innerHTML=s);
 fill('star',pix(ART.star,{y:GOLD},3,K));fill('cal',pix(ART.cal,{r:RED,w:CR,k:K},3));fill('arrow',pix(ART.arrow,{k:ORG},2));fill('check',pix(ART.check,{k:K},2));fill('crown',pix(ART.crown,CROWN_C,2,K));
 fill('stick',pix(ART.stick,{a:RED,b:CR,c:'#A01B17',w:CR,W:'#CFC6B2',s:GRN,S:K},4,K));
+frame($('#gauge'),{fill:CR,lo:'#C9BCB1'});
 $$('.sign').forEach(x=>frame(x,(w,h)=>{const n=Math.floor((w-36)/20);return box(w,h,{fill:ORG,lo:'#9E2A10'})+Array.from({length:h<56?0:n},(_,i)=>(h<70?[7,h-16]:[12,h-20]).map((y,j)=>rect(Math.round((w-(n-1)*20)/2)-2+i*20,y,4,4,(i+j)%2?GOLD:CR)).join('')).join('')}));
 $$('.screen').forEach(x=>frame(x,(w,h)=>box(w,h)+`<path d="${steps(9,9,w-18,h-18,3,ROUND)}" fill="${K}"/>`));
 frame($('#talk'),{prof:SMALL});frame($('#mission'),{prof:SMALL});

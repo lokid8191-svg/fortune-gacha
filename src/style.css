@@ -4,7 +4,7 @@
 html{-webkit-text-size-adjust:100%;background:#E8CFBD}
 html.lock{overflow:hidden}
 body,dialog{background:linear-gradient(#1E1A161A 0 1px,transparent 1px) 0 21px/30px 30px,linear-gradient(90deg,#1E1A161A 0 1px,transparent 1px) 14px 0/30px 30px,var(--paper)}
-body{margin:0 auto;max-width:430px;min-height:100vh;min-height:100dvh;color:var(--k);font:400 16px/1.5 'IBM Plex Sans KR',sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:1100px;min-height:100vh;min-height:100dvh;color:var(--k);font:400 16px/1.5 'IBM Plex Sans KR',sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
 h1,h2,p,dl,dd{margin:0;font-weight:400}
 i,em{font-style:normal}
 svg,canvas{display:block;flex:none}
@@ -72,7 +72,7 @@ input:focus-visible+.tick{outline:3px solid #145799;outline-offset:5px}
 #draw:disabled{color:#574B42;cursor:default;height:60px;padding:0}
 button.framed:active:not(:disabled){transform:translateY(3px)}
 #nosave{text-align:center;font-size:14px;margin:8px 20px 0}
-nav{position:fixed;z-index:2;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;border-top:3px solid var(--k);background:var(--cr);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;z-index:2;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:1100px;display:flex;border-top:3px solid var(--k);background:var(--cr);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;height:61px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px}
 nav button:focus-visible{outline-offset:-6px}
 nav [aria-current]{background:var(--k);color:var(--gold)}
@@ -113,7 +113,7 @@ nav [aria-current]:focus-visible{outline-color:#8FD3EA}
 @keyframes type{to{visibility:visible}}
 
 /* 결과 창과 연출 */
-dialog{position:fixed;inset:0;margin:0 auto;border:0;padding:0;width:100%;max-width:430px;height:100vh;height:100dvh;max-height:none;overflow:hidden auto;overscroll-behavior:contain;color:var(--k);outline:0}
+dialog{position:fixed;inset:0;margin:0 auto;border:0;padding:0;width:100%;max-width:1100px;height:100vh;height:100dvh;max-height:none;overflow:hidden auto;overscroll-behavior:contain;color:var(--k);outline:0}
 dialog::backdrop{background:#1E1A16B3}
 #show .screen{position:relative;align-items:center;padding:26px 13px 24px;overflow:hidden}
 #fx{position:absolute;inset:9px;z-index:-1;overflow:hidden}
@@ -169,7 +169,7 @@ dialog::backdrop{background:#1E1A16B3}
   .card{padding-left:22px;padding-right:22px}.name{font-size:21px}#today{padding-left:16px;padding-right:16px}#today .low{gap:12px}
 }
 /* 접은 폴드처럼 짧고 넓은 화면: 간판과 여백을 줄이고 카드를 키운다 */
-@media (max-height:660px) and (max-width:599px){
+@media (max-height:660px) and (max-width:599px),(min-aspect-ratio:62/100) and (max-width:599px){
   .sign{height:46px;margin-top:calc(8px + env(safe-area-inset-top));padding-bottom:4px}
   .sign h1,.sign .h1{font-size:20px;text-shadow:2px 2px 0 var(--k)}.sign svg:not(.fr){width:20px;height:20px}
   .stripe{height:0;margin:6px 0 0;border:0}
@@ -177,6 +177,7 @@ dialog::backdrop{background:#1E1A16B3}
   #home .pad{margin-top:5px}.pad>i svg{height:58px;width:auto}#draw{height:58px;font-size:22px}#draw:disabled{height:54px}
   nav button{height:50px}main{padding-bottom:calc(59px + env(safe-area-inset-bottom))}
   #talk{height:46px;font-size:16px}
+  #today{margin-top:9px;padding-top:14px;padding-bottom:13px}
   #show .screen{margin-top:calc(8px + env(safe-area-inset-top));padding-top:16px;padding-bottom:14px}
   #cheer{min-height:38px;font-size:20px}#acts button{height:52px}#acts{padding-top:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
   .card{width:min(330px,100%)}.back{width:201px;height:270px}
@@ -189,10 +190,19 @@ dialog::backdrop{background:#1E1A16B3}
   .card .name{font-size:22px;line-height:1.2}.card .msg{min-height:46px;font-size:15px;line-height:1.5;margin:1px 0 3px}.card dl div{min-height:33px;padding:2px 0}
 }
 
+@media (min-width:440px) and (max-width:599px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{width:min(384px,100%)}
+}
+@media (min-width:440px) and (max-width:599px) and (min-height:640px){
+  .win{height:128px}.win .icon{width:104px;height:104px}.card .name{font-size:27px}.card .msg{font-size:18px}.card .kw{font-size:20px}.back{width:260px;height:350px}
+  #today{padding:20px 24px 18px}#today .icon{width:78px;height:78px}#today .name{font-size:27px}#today .msg{font-size:17px}
+}
+#gauge>.fr{display:none}
+
 /* 펼친 폴드와 태블릿 */
 @media (min-width:600px){
   :root{--side:20px}
-  body,dialog,nav{max-width:1100px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}
   #chips button{flex:0 1 96px}#chips button:first-child{flex-basis:110px}
   #show .sign,#show .stripe{display:none}
@@ -242,6 +252,12 @@ dialog::backdrop{background:#1E1A16B3}
 @media (min-width:860px) and (min-aspect-ratio:1/1) and (min-height:560px){
   .eggs svg{width:54px;height:54px}#draw{height:78px}#gauge .l{font-size:16px}
   #today .icon{width:104px;height:104px}#today .name{font-size:28px}#today .msg{font-size:19px}#today .low{font-size:17px}
+}
+/* 오른쪽 칸이 비어 보이지 않게 천장 게이지를 판으로 채운다 */
+@media (min-width:600px) and (min-aspect-ratio:1/1) and (min-height:560px){
+  #home #gauge{align-self:stretch;margin:14px 0 4px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-evenly}
+  #gauge>.fr{display:block}#gauge .eggs{gap:26px 0;margin:0}
+  #gauge .l{flex-direction:column;gap:10px;font-size:17px;line-height:1.3}#gauge .l h2{font-size:23px}
 }
 @media (min-width:600px) and (max-width:819px) and (min-aspect-ratio:1/1){#home .sign{gap:6px}#home .sign h1{font-size:22px}#draw{font-size:21px}#draw svg:not(.fr){display:none}}
 @media (min-width:600px) and (max-height:480px){
