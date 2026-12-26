@@ -25,7 +25,7 @@ for f in web.glob('*.png'):
 icon = lambda n, s, p: {'src': n, 'sizes': f'{s}x{s}', 'type': 'image/png', 'purpose': p}
 (out / 'manifest.webmanifest').write_text(json.dumps({
     'name': '오늘의 운세 뽑기', 'short_name': '오늘의 운세', 'description': '하루에 한 장, 레트로 게임기에서 뽑는 다정한 운세 카드', 'lang': 'ko',
-    'id': './', 'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'portrait', 'background_color': '#F6E2D3', 'theme_color': '#F6E2D3',
+    'id': './', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#F6E2D3', 'theme_color': '#F6E2D3',
     'icons': [icon('icon-192.png', 192, 'any'), icon('icon-512.png', 512, 'any'), icon('icon-maskable-512.png', 512, 'maskable')]}, ensure_ascii=False, indent=2), 'utf-8')
 ver = hashlib.sha256(html.encode()).hexdigest()[:10]
 (out / 'sw.js').write_text("""// 인터넷이 되면 늘 새 버전을 받고, 안 되면 저장해 둔 앱을 연다

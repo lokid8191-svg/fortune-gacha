@@ -48,7 +48,7 @@ const ART={
 const CARDS_C={k:K,w:CR,r:RED,c:GRN},BOOK_C={k:K,w:W,r:RED},CROWN_C={y:GOLD,r:RED,o:GOLD2};
 
 // 배경 조각
-const horizon=(w,h,hz,c)=>{let s='';for(let i=0;i<7;i++)s+=rect(0,Math.round(hz+(h-hz)*(i/7)**1.8),w,2,c);for(let i=-6;i<7;i++)s+=`<path d="M${w/2+i*30} ${hz}L${w/2+i*88} ${h}" stroke="${c}" stroke-width="2"/>`;return s};
+const horizon=(w,h,hz,c)=>{let s='';const z=Math.max(1,w/420);for(let i=0;i<7;i++)s+=rect(0,Math.round(hz+(h-hz)*(i/7)**1.8),w,2,c);for(let i=-6;i<7;i++)s+=`<path d="M${w/2+i*30*z} ${hz}L${w/2+i*88*z} ${h}" stroke="${c}" stroke-width="2"/>`;return s};
 function twinkle(w,h,n,seed,u=4,cs=[CR,CR,GOLD,GRID]){const r=rng(seed);r();let s='';for(let i=0;i<n;i++)s+=`<rect class="tw${i%4}" x="${Math.floor(r()*w/u)*u}" y="${Math.floor(r()*h/u)*u}" width="${u}" height="${u}" fill="${cs[Math.floor(r()*cs.length)]}"/>`;return s}
 function rays(w,h,u,c,turn,n=12){
   let s='';for(let y=0;y<h;y+=u){let run=-1;for(let x=0;x<w+u;x+=u){const a=Math.atan2(y+u/2-h/2,x+u/2-w/2),on=x<w&&Math.floor((a+Math.PI+turn)/(2*Math.PI)*2*n)%2===0;if(on&&run<0)run=x;if(!on&&run>=0){s+=`M${run} ${y}H${x}V${y+u}H${run}z`;run=-1}}}

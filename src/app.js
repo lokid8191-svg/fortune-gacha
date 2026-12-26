@@ -40,20 +40,21 @@ function cardEl(c){
 }
 
 // 홈
-function sceneArt(w,h){
-  const small=w<330||h<360,u=small?4:5,hz=Math.round(h*.604),room=h-75-46,k=Math.max(3,Math.min(8,Math.floor((room-16)/220*6),Math.floor((w-(small?100:150))/156*6)))/6;
-  const cw=156*k,ch=210*k,cx=Math.round((w-cw)/2),cy=Math.round(46+Math.max(0,(room-ch)*.32)),d=6*k,sx=w/2-20*d,sy=cy+4,base=h-108+(small?16:0);
+// top과 foot은 그림을 놓을 수 있는 위아래 끝(날짜 줄 아래부터 말풍선 위까지)
+function sceneArt(w,h,top,foot){
+  const small=w<330||h<360,big=w>=500&&h>=460,u=small?4:big?7:5,hz=Math.round(h*.604),room=foot-top,k=Math.max(3,Math.min(big?15:8,Math.floor((room-16)/220*6),Math.floor((w-(small?100:big?210:150))/156*6)))/6;
+  const cw=156*k,ch=210*k,cx=Math.round((w-cw)/2),cy=Math.round(top+Math.max(0,(room-ch)*.32)),d=6*k,sx=w/2-20*d,sy=cy+4,base=foot-(small?17:33);
   let sun='',hills='';disc(40,false).forEach((r,y)=>{const a=r.indexOf('a'),yy=sy+y*d;if(a>=0&&![22,25,28,31].includes(y)&&yy<hz)sun+=rect(sx+a*d,yy,(40-a*2)*d,d+.05)});
   const ls=[1,2,2,3,4,4,3,2,2,1,1],rs=[1,1,2,3,3,4,5,4,3,2,2];ls.forEach((v,i)=>hills+=rect(i*8,hz-v*8,8,v*8));rs.forEach((v,i)=>hills+=rect(w-(11-i)*8,hz-v*8,8,v*8));
   return`<clipPath id="sc"><path d="${steps(0,0,w,h,3,ROUND)}"/></clipPath><g clip-path="url(#sc)">${rect(0,0,w,h,K)}<g transform="translate(0 40)">${twinkle(w,hz-50,22,21)}</g><g fill="${GOLD}">${sun}</g><g fill="#3B332C">${hills}</g>${rect(0,hz,w,h-hz,K)}${horizon(w,h,hz,GRID)}
-  ${h<260?'':dots(ART.moon,{y:GOLD},small?3:4,20,58)+dots(ART.cloud,{w:CR},small?3:4,w-(small?46:62),64)}${h>380?dots(ART.cloud,{w:'#C9BCB1'},3,12,136):''}
+  ${h<260?'':dots(ART.moon,{y:GOLD},small?3:big?6:4,20,top+12)+dots(ART.cloud,{w:CR},small?3:big?6:4,w-(small?46:big?92:62),top+18)}${h>380?dots(ART.cloud,{w:'#C9BCB1'},big?5:3,12,top+(big?120:90)):''}
   <g transform="translate(${cx} ${cy}) scale(${k})"><g class="bob">${BACK}</g></g>
   ${dots(ART.spark,{w:CR},small?2:3,cx-22,cy+40)}${dots(ART.spark,{w:CR},small?2:3,cx+cw+10,cy+62)}
-  ${dots(ART.ball,{a:TEAL,b:CR,c:BLU,s:GOLD2,S:GOLD},u,10+u,base-17*u+u,K)}${dots(ART.chest,{b:'#9C1C17',B:RED,y:GOLD,k:K},u,w-10-16*u,base-11*u,K)}${dots(ART.coin,{y:GOLD,h:CR,o:GOLD2},small?2:3,w-10-9*u-(small?9:14),base-11*u-(small?24:36),K)}</g>`;
+  ${dots(ART.ball,{a:TEAL,b:CR,c:BLU,s:GOLD2,S:GOLD},u,10+u,base-17*u+u,K)}${dots(ART.chest,{b:'#9C1C17',B:RED,y:GOLD,k:K},u,w-10-16*u,base-11*u,K)}${dots(ART.coin,{y:GOLD,h:CR,o:GOLD2},small?2:3,w-10-9*u-(small?9:14),base-11*u-(small?24:big?37:36),K)}</g>`;
 }
 let sceneSize='';
-function drawScene(){const el=$('#scene'),w=el.offsetWidth,h=el.offsetHeight;if(!w||!h||sceneSize===w+'/'+h+el.className)return;sceneSize=w+'/'+h+el.className;
-  el.innerHTML=svg(w,h,el.className?`<clipPath id="sc"><path d="${steps(0,0,w,h,3,ROUND)}"/></clipPath><g clip-path="url(#sc)">${rect(0,0,w,h,K)}${horizon(w,h,Math.round(h*.74),GRID)}</g>`:sceneArt(w,h))}
+function drawScene(){const el=$('#scene'),w=el.offsetWidth,h=el.offsetHeight,talk=$('#talk'),top=$('.hud').offsetHeight+9,foot=talk.offsetHeight?talk.offsetTop-9:h-12,key=[w,h,top,foot,el.className].join('/');if(!w||!h||sceneSize===key)return;sceneSize=key;
+  el.innerHTML=svg(w,h,el.className?`<clipPath id="sc"><path d="${steps(0,0,w,h,3,ROUND)}"/></clipPath><g clip-path="url(#sc)">${rect(0,0,w,h,K)}${horizon(w,h,Math.round(h*.74),GRID)}</g>`:sceneArt(w,h,top,foot))}
 new ResizeObserver(drawScene).observe($('#scene'));
 let homeCard=0,today='';
 function renderHome(){
@@ -150,7 +151,7 @@ const peek=c=>reveal(c,{animate:false,title:c.no===st.last?.no&&drawnToday()?'�
 const fill=(k,s)=>$$(`[data-${k}]`).forEach(x=>x.innerHTML=s);
 fill('star',pix(ART.star,{y:GOLD},3,K));fill('cal',pix(ART.cal,{r:RED,w:CR,k:K},3));fill('arrow',pix(ART.arrow,{k:ORG},2));fill('check',pix(ART.check,{k:K},2));fill('crown',pix(ART.crown,CROWN_C,2,K));
 fill('stick',pix(ART.stick,{a:RED,b:CR,c:'#A01B17',w:CR,W:'#CFC6B2',s:GRN,S:K},4,K));
-$$('.sign').forEach(x=>frame(x,(w,h)=>{const n=Math.floor((w-36)/20);return box(w,h,{fill:ORG,lo:'#9E2A10'})+Array.from({length:n},(_,i)=>(h<70?[7,h-16]:[12,h-20]).map((y,j)=>rect(Math.round((w-(n-1)*20)/2)-2+i*20,y,4,4,(i+j)%2?GOLD:CR)).join('')).join('')}));
+$$('.sign').forEach(x=>frame(x,(w,h)=>{const n=Math.floor((w-36)/20);return box(w,h,{fill:ORG,lo:'#9E2A10'})+Array.from({length:h<56?0:n},(_,i)=>(h<70?[7,h-16]:[12,h-20]).map((y,j)=>rect(Math.round((w-(n-1)*20)/2)-2+i*20,y,4,4,(i+j)%2?GOLD:CR)).join('')).join('')}));
 $$('.screen').forEach(x=>frame(x,(w,h)=>box(w,h)+`<path d="${steps(9,9,w-18,h-18,3,ROUND)}" fill="${K}"/>`));
 frame($('#talk'),{prof:SMALL});frame($('#mission'),{prof:SMALL});
 $('#chips').innerHTML=['all',...[...GR].reverse()].map(g=>`<button type="button" data-g="${g}">${g==='all'?'전체':g}</button>`).join('');
