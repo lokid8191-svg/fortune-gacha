@@ -4,35 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>오늘의 운세 뽑기</title>
-<meta name="description" content="하루에 한 장, 고양이와 강아지가 건네는 다정한 운세 카드">
+<meta name="description" content="하루에 한 장, 레트로 게임기에서 뽑는 다정한 운세 카드">
 <meta property="og:title" content="오늘의 운세 뽑기">
-<meta property="og:description" content="하루에 한 장, 고양이와 강아지가 건네는 다정한 운세 카드">
-<meta name="theme-color" content="#FFFBEF">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23fff' stroke='%234B2F2B' stroke-width='3'/%3E%3Cpath d='M4 20a16 16 0 0 1 32 0z' fill='%23BF3F48' stroke='%234B2F2B' stroke-width='3'/%3E%3C/svg%3E">
-<!-- 글꼴: Jua, Noto Sans KR. SIL Open Font License 1.1 (https://openfontlicense.org). 쓰는 글자만 담았습니다. -->
+<meta property="og:description" content="하루에 한 장, 레트로 게임기에서 뽑는 다정한 운세 카드">
+<meta name="theme-color" content="#F6E2D3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='%231E1A16' d='M4 0h3v2h4v3h-1v2h-1v4H2V7H1V5H0V2h4z'/%3E%3Cpath fill='%23F5A615' d='M5 1h1v2h4v1H9v1H8v2h1v3H7V9H4v1H2V7h1V5H2V4H1V3h4z'/%3E%3C/svg%3E">
+<!-- 글꼴: Galmuri11, IBM Plex Sans KR. SIL Open Font License 1.1 (https://openfontlicense.org). 쓰는 글자만 담았습니다. -->
 <style>/*FONTS*/
 /*CSS*/</style>
 </head>
 <body>
 <main id="home">
-  <div class="head"><h1>오늘의 운세 뽑기</h1><div id="under"></div><p id="date"></p><div class="row" aria-hidden="true"><i data-deco="clover"></i><i data-deco="star"></i></div></div>
-  <div id="machine"></div>
-  <button type="button" id="today" hidden><span class="t"><span class="tag"></span><span>오늘의 카드</span></span><div class="pic"></div><span class="b"><h2></h2><u>다시 보기</u></span></button>
-  <label id="mission" hidden><input type="checkbox"><span><small>하루 미션</small><b></b></span></label>
-  <section id="gauge"><div class="l"><h2 class="gt">천장 게이지</h2><span class="count"></span></div><div class="eggs"></div><p class="gmsg"></p></section>
-  <button type="button" id="draw" class="btn main"><span></span></button>
-  <button type="button" id="test">테스트 뽑기</button>
+  <header class="sign"><i data-star></i><h1>오늘의 운세 뽑기</h1><i data-star></i></header>
+  <div class="stripe"></div>
+  <section class="screen" aria-label="게임 화면">
+    <div id="scene" role="img" aria-label="네잎클로버가 그려진 카드 한 장이 게임 화면에 놓여 있어요"></div>
+    <div class="hud"><p><i data-cal></i><span id="date"></span></p><p id="left"></p></div>
+    <p id="talk"><span>오늘은 어떤 하루일까요?</span><i data-arrow></i></p>
+    <button type="button" id="today" hidden></button>
+    <label id="mission" hidden><input type="checkbox"><i class="tick" data-check></i><span class="m"><small>하루 미션</small><b></b></span><em>완료!</em></label>
+  </section>
+  <section id="gauge"><div class="l"><h2>천장 게이지 <span class="count"></span></h2><p><span class="gmsg"></span><i data-crown></i></p></div><div class="eggs"></div></section>
+  <div class="pad"><i data-stick></i><button type="button" id="draw"><span></span></button></div>
   <p id="nosave" hidden>이 브라우저에서는 기록이 저장되지 않아요.</p>
 </main>
 <main id="book" hidden>
-  <div class="h"><h1>운세 도감</h1><span id="pct"></span></div>
-  <div id="bar" role="progressbar" aria-label="수집률" aria-valuemin="0" aria-valuemax="100"></div>
-  <p id="sum"></p>
-  <div id="chips" role="group" aria-label="등급 고르기"></div>
-  <div id="list"></div>
+  <header class="sign"><i data-star></i><h1>운세 도감</h1><i data-star></i></header>
+  <div class="stripe"></div>
+  <section class="screen">
+    <div class="h"><p id="sum"></p><strong id="pct"></strong></div>
+    <div id="bar" role="progressbar" aria-label="수집률" aria-valuemin="0" aria-valuemax="100"></div>
+    <div id="chips" role="group" aria-label="등급 고르기"></div>
+    <div id="list"></div>
+  </section>
 </main>
 <nav aria-label="탭"><button type="button" data-t="home">뽑기</button><button type="button" data-t="book">도감</button></nav>
-<dialog id="show" tabindex="-1" aria-labelledby="cheer"><div id="in"><div><h1 id="cheer" aria-live="polite"></h1><p id="subcheer"></p></div><div id="stage"></div><div id="acts"></div></div></dialog>
+<dialog id="show" tabindex="-1" aria-labelledby="cheer"><div id="in">
+  <header class="sign"><i data-star></i><p class="h1" id="marquee"></p><i data-star></i></header>
+  <div class="stripe"></div>
+  <section class="screen"><div id="fx"></div><h1 id="cheer" aria-live="polite"></h1><p id="subcheer"></p><div id="stage"></div><p id="skip">화면을 누르면 바로 볼 수 있어요</p></section>
+  <div id="acts"></div>
+</div></dialog>
 <script type="text/plain" id="cards">/*CARDS*/</script>
 <script>/*JS*/</script>
 </body>
