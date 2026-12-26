@@ -28,7 +28,7 @@ pip install fonttools brotli
 | `src/app.js` | 뽑기, 저장, 도감, 연출 |
 | `src/pixel.js` | 픽셀 그림과 테두리 |
 | `src/style.css`, `src/index.html` | 화면 모양과 뼈대 |
-| `web/`, `deploy.py` | 앱 아이콘, 공유 미리보기, 홈 화면 추가, 오프라인 실행 |
+| `web/`, `web_icons.py`, `deploy.py` | 앱 아이콘, 공유 미리보기, 홈 화면 추가, 오프라인 실행 |
 
 ## 시험
 
